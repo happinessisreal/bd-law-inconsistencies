@@ -148,7 +148,7 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
 <div class="page">
 <header class="top cap">
   <a href="#/" id="brand">Register of inconsistencies</a>
-  <nav aria-label="Main"><a href="#/constitution" data-nav="constitution">Constitution</a><a href="#/laws" data-nav="laws">Laws</a><a href="#/entries" data-nav="entries">All entries</a></nav>
+  <nav aria-label="Main"><a href="#/constitution" data-nav="constitution">Constitution</a><a href="#/laws" data-nav="laws">Laws</a><a href="#/entries" data-nav="entries">All entries</a><a href="#/separate" data-nav="separate">Separate bodies</a></nav>
   <span class="stat">Draft for lawyer review</span>
 </header>
 <main id="app" tabindex="-1"><p style="padding:48px 0;font-weight:700">Loading the register</p></main>
@@ -159,7 +159,7 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
 </div>
 <script>
 (function(){
-  var ENT=[], LAWS=[], LAW={}, BYLAW={}, app=document.getElementById("app");
+  var ENT=[], LAWS=[], LAW={}, BYLAW={}, SEP=[], BYSEP={}, app=document.getElementById("app");
   var CONFS=["Clear","Likely","Needs legal review","Minor"], BASES=["Read by Claude","Found by script, read by Claude","Found by regex, reviewed by Sonnet","Machine-screened, confirmed by Sonnet","Machine-screened, unsure after Sonnet review","Checked by script and model","Machine-screened"];
   var PARTS=[["I","The Republic"],["II","Fundamental Principles of State Policy"],["III","Fundamental Rights"],["IV","The Executive"],["V","The Legislature"],["VI","The Judiciary"],["VII","Elections"],["VIII","Comptroller and Auditor-General"],["IX","The Services of Bangladesh"],["IXA","Emergency Provisions"],["X","Amendment of the Constitution"],["XI","Miscellaneous"]];
   var PARTNAME={};PARTS.forEach(function(p){PARTNAME[p[0]]=p[1]});
@@ -187,9 +187,11 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
   }
   function row(e){
     var cl=e.conf==="Clear"?" clear":e.conf==="Likely"?" likely":"",known=e.part==="A",o=!!open[e.id];
-    return '<tr data-id="'+esc(e.id)+'"><th scope="row"><div class="id">'+esc(e.id)+'</div><div class="ty">'+esc(e.type)+(e.nt?' · '+esc(e.nt):'')+'</div>'+
+    var head=e.fam?'<div class="ty">'+esc(e.fam)+'</div><div class="dc">Not counted as an inconsistency</div>':
+      '<div class="ty">'+esc(e.type)+(e.nt?' · '+esc(e.nt):'')+'</div>'+
       '<div class="cf"><i class="sq'+cl+'" aria-hidden="true"></i><span>'+esc(e.conf)+'</span></div>'+
-      '<div class="dc'+(known?" known":"")+'">'+(known?"Already documented":"Newly identified")+'</div></th>'+
+      '<div class="dc'+(known?" known":"")+'">'+(known?"Already documented":"Newly identified")+'</div>';
+    return '<tr data-id="'+esc(e.id)+'"><th scope="row"><div class="id">'+esc(e.id)+'</div>'+head+'</th>'+
       '<td><div class="laws"><i>A</i><span>'+lawLine(e.la,e.ia,sec(e.sa,e.la))+'</span><i>B</i><span>'+lawLine(e.lb,e.ib,sec(e.sb,e.lb))+'</span></div>'+
       '<p class="issue">'+esc(e.issue)+'</p>'+(e.source?'<p class="src"><b>Source</b> '+esc(e.source)+'</p>':'')+
       '<button type="button" class="tog" aria-expanded="'+o+'">'+(o?"Hide the provisions":"Show the provisions")+'</button>'+
@@ -199,10 +201,10 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
   var THEAD='<thead><tr><th scope="col" class="cap" style="width:21%">Entry</th><th scope="col" class="cap">Inconsistency and provisions</th><th scope="col" class="cap" style="width:16%">Screened by</th></tr></thead>';
   function rank(e){return (e.part==="A"?0:10)+Math.max(0,CONFS.indexOf(e.conf))}
   function byRank(a,b){return rank(a)-rank(b)||a.type.localeCompare(b.type)||a.id.localeCompare(b.id)}
-  function entriesTable(list){return '<div class="scroll"><table>'+THEAD+'<tbody>'+list.map(row).join("")+'</tbody></table></div>'}
+  function entriesTable(list,sep){return '<div class="scroll"><table>'+(sep?THEAD.replace("Inconsistency and provisions","Difference and provisions"):THEAD)+'<tbody>'+list.map(row).join("")+'</tbody></table></div>'}
 
   /* ---------- home ---------- */
-  var HOWTO='<section class="row sec" aria-labelledby="hh"><div class="lab"><h2 class="cap" id="hh">How to read</h2></div><div class="main"><div class="two"><p><b>Read by Claude.</b> These entries were checked in full against the text.</p><p><b>Found by regex, reviewed by Sonnet.</b> A pattern search over every act flagged these: wrong act numbers in citations, references to sub-sections or clauses that do not exist, and differing ages on the same question. A separate model reviewer then read each flag against the full text and kept only the ones it confirmed.</p><p><b>Machine-screened, confirmed by Sonnet.</b> A language model first flagged these pairs. A separate model reviewer then read both provisions in full, confirmed the problem and corrected the description and quotes where needed. Each carries a nature: <i>Conflict</i> (both laws can apply to the same case and say different things), <i>Disparity</i> (two laws that apply across the country set different terms for the same thing, with no evident reason), <i>Outdated</i> (a law still relies on a repealed act) or <i>Constitutional</i>.</p><p><b>Machine-screened, unsure after Sonnet review.</b> The reviewer could not settle these from the text alone, for example whether a law is protected by Art. 47(2), whose list of laws is not in the published text. All are rated Needs legal review.</p><p><b>Rejected on review.</b> Flags the reviewer found to be no inconsistency, or a repeat of another entry, are off this site. So are differences between separate laws for separate places or bodies, such as two cities&rsquo; police acts or development authorities, two universities or two state banks: each city or institution may lawfully have its own rules, so such a difference is not an inconsistency. They stay in the spreadsheet&rsquo;s &ldquo;Rejected on review&rdquo; sheet with the reason, so a lawyer can restore any of them.</p></div><div class="legend"><span><i class="sq clear"></i>Clear</span><span><i class="sq likely"></i>Likely</span><span><i class="sq"></i>Needs legal review</span></div></div></section>';
+  var HOWTO='<section class="row sec" aria-labelledby="hh"><div class="lab"><h2 class="cap" id="hh">How to read</h2></div><div class="main"><div class="two"><p><b>Read by Claude.</b> These entries were checked in full against the text.</p><p><b>Found by regex, reviewed by Sonnet.</b> A pattern search over every act flagged these: wrong act numbers in citations, references to sub-sections or clauses that do not exist, and differing ages on the same question. A separate model reviewer then read each flag against the full text and kept only the ones it confirmed.</p><p><b>Machine-screened, confirmed by Sonnet.</b> A language model first flagged these pairs. A separate model reviewer then read both provisions in full, confirmed the problem and corrected the description and quotes where needed. Each carries a nature: <i>Conflict</i> (both laws can apply to the same case and say different things), <i>Disparity</i> (two laws that apply across the country set different terms for the same thing, with no evident reason), <i>Outdated</i> (a law still relies on a repealed act) or <i>Constitutional</i>.</p><p><b>Machine-screened, unsure after Sonnet review.</b> The reviewer could not settle these from the text alone, for example whether a law is protected by Art. 47(2), whose list of laws is not in the published text. All are rated Needs legal review.</p><p><b>Rejected on review.</b> Flags the reviewer found to be no inconsistency, or a repeat of another entry, are off this site. They stay in the spreadsheet&rsquo;s &ldquo;Rejected on review&rdquo; sheet with the reason, so a lawyer can restore any of them.</p><p><b>Separate bodies.</b> Differences between separate laws for separate places or bodies, such as two cities&rsquo; police acts or development authorities, two universities or two state banks, are not counted as inconsistencies, because each city or institution may lawfully have its own rules. They have their own page, <a href="#/separate">Separate bodies</a>, and their own sheet in the spreadsheet.</p></div><div class="legend"><span><i class="sq clear"></i>Clear</span><span><i class="sq likely"></i>Likely</span><span><i class="sq"></i>Needs legal review</span></div></div></section>';
   var HS={scope:"with",sort:"entries",term:"",limit:50};
   function opts(id,key,list){$(id).innerHTML=list.map(function(o){return '<button type="button" class="opt'+(HS[key]===o[0]?" on":"")+'" data-hk="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(HS[key]===o[0])+'">'+o[1]+(o[2]!=null?' <small>'+fmt(o[2])+'</small>':'')+'</button>'}).join("")}
   function home(anchor){
@@ -223,12 +225,20 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
       '<div class="fg"><span class="cap">Show</span><div class="opts" id="ls"></div></div>'+
       '<div class="fg"><span class="cap">Order by</span><div class="opts" id="lo"></div></div>'+
     '</div></section>'+
-    '<div id="lawlist"></div>'+HOWTO;
+    '<div id="lawlist"></div>'+sepSection()+HOWTO;
     opts("ls","scope",[["with","With entries",nw],["all","All laws",nl]]);
     opts("lo","sort",[["entries","Most entries"],["oldest","Oldest first"],["title","Title"]]);
     lawList();
     $("lq").addEventListener("input",function(e){HS.term=e.target.value.trim().toLowerCase();HS.limit=50;lawList()});
     if(anchor)setTimeout(function(){var el=$(anchor);el&&el.scrollIntoView()},0)
+  }
+  function famRows(){var fc=tally(SEP,"fam");return Object.keys(fc).sort(function(a,b){return fc[b]-fc[a]}).map(function(k){return {l:k,n:fc[k],href:"#/separate/"+encodeURIComponent(k)}})}
+  function sepSection(){
+    if(!SEP.length)return "";var fr=famRows();
+    return '<section class="row sec" aria-labelledby="hsb"><div class="lab"><h2 class="cap" id="hsb">04 Separate bodies</h2><p class="side">Not counted as inconsistencies. Each city or institution may lawfully have its own rules.</p></div><div class="main">'+
+      '<div class="facts"><span class="num">'+fmt(SEP.length)+'</span><span class="t">differences between separate laws for separate places or bodies</span></div>'+
+      '<div class="links"><a class="ln red" href="#/separate">Open the separate bodies page →</a></div>'+
+      '<div style="margin-top:32px" role="group" aria-label="Separate bodies by group">'+ledger(fr,Math.max.apply(null,fr.map(function(r){return r.n})))+'</div></div></section>'
   }
   function lawList(){
     var base=LAWS.filter(function(l){return l.i!=="constitution"&&(HS.scope==="all"||l.c)});
@@ -237,7 +247,7 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
     var cmp={entries:function(a,b){return b.c-a.c||a.t.localeCompare(b.t)},oldest:function(a,b){return (a.yn||9999)-(b.yn||9999)||a.t.localeCompare(b.t)},title:function(a,b){return a.t.localeCompare(b.t)}}[HS.sort];
     v.sort(cmp);var shown=v.slice(0,HS.limit),left=v.length-shown.length;
     $("lawlist").innerHTML='<div class="bar2" style="margin-top:0"><b aria-live="polite">'+fmt(v.length)+(v.length===1?' law':' laws')+'</b></div><div class="scroll"><table class="ll"><thead><tr><th scope="col" class="cap">Law</th><th scope="col" class="cap" style="width:64px">Year</th><th scope="col" class="cap" style="width:68px">Entries</th><th scope="col" class="cap" style="width:84px">Official text</th></tr></thead><tbody>'+
-      shown.map(function(l){var name=l.c?'<a href="'+href(l.i)+'">'+esc(l.t)+'</a>':esc(l.t);
+      shown.map(function(l){var name=(l.c||l.v)?'<a href="'+href(l.i)+'">'+esc(l.t)+'</a>':esc(l.t);
         return '<tr><th scope="row"'+(/[\u0980-\u09FF]/.test(l.t)?' lang="bn"':"")+'>'+name+(l.r?'<span class="tag">Repealed</span>':"")+'</th><td>'+esc(l.y)+'</td><td class="c">'+(l.c?fmt(l.c):'<span style="font-weight:400;color:var(--mute)">None</span>')+'</td><td><a class="ln" style="min-height:32px" href="'+URL+l.u+'.html" target="_blank" rel="noopener">bdlaws ↗</a></td></tr>'}).join("")+
       '</tbody></table></div>'+(v.length?"":'<p class="empty">No law matches.</p>')+
       (left>0?'<div class="more"><button type="button" id="lmore">Show '+Math.min(50,left)+' more</button><span>Showing '+fmt(shown.length)+' of '+fmt(v.length)+'</span></div>':"")
@@ -247,12 +257,16 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
   function lawHead(l,n){
     var bn=/[\u0980-\u09FF]/.test(l.t);
     return '<a class="crumb" href="#/laws">← All laws</a><section class="lhead"><h1 id="lt" lang="'+(bn?"bn":"en")+'">'+esc(l.t)+'</h1>'+(l.t2?'<p class="bn" lang="bn">'+esc(l.t2)+'</p>':"")+
-      '<dl class="meta">'+(l.n?'<div><dt>Act no.</dt><dd>'+esc(l.n)+'</dd></div>':"")+'<div><dt>Year</dt><dd>'+esc(l.y)+'</dd></div><div><dt>Status on bdlaws</dt><dd>'+(l.r?"Marked repealed":"Not marked repealed")+'</dd></div><div><dt>Entries</dt><dd>'+fmt(n)+'</dd></div></dl>'+
+      '<dl class="meta">'+(l.n?'<div><dt>Act no.</dt><dd>'+esc(l.n)+'</dd></div>':"")+'<div><dt>Year</dt><dd>'+esc(l.y)+'</dd></div><div><dt>Status on bdlaws</dt><dd>'+(l.r?"Marked repealed":"Not marked repealed")+'</dd></div><div><dt>Entries</dt><dd>'+fmt(n)+'</dd></div>'+(l.v?'<div><dt>Separate bodies</dt><dd>'+fmt(l.v)+'</dd></div>':"")+'</dl>'+
       '<div class="links" style="margin-top:12px">'+official(l)+'</div></section>'
   }
   var LS={type:null,list:[]};
   function lawPage(id){
-    var l=LAW[id]; if(!l||!l.c)return notFound();
+    var l=LAW[id]; if(!l||!(l.c||l.v))return notFound();
+    var slist=(BYSEP[id]||[]).slice().sort(byRank);
+    var sepHtml=slist.length?'<section aria-labelledby="h4a" style="margin-top:'+(l.c?64:0)+'px"><h2 class="cap" id="h4a" style="margin:0 0 12px">Differences from laws for other places or bodies</h2>'+
+      '<p class="issue" style="margin:0 0 16px">'+fmt(slist.length)+(slist.length===1?' entry compares':' entries compare')+' this law with a separate law for another city or body. Each may lawfully have its own rules, so these are not counted as inconsistencies. <a href="#/separate">About separate bodies</a></p>'+entriesTable(slist,true)+'</section>':"";
+    if(!l.c){app.innerHTML=lawHead(l,0)+sepHtml;return}
     var list=(BYLAW[id]||[]).slice().sort(byRank), tc=tally(list,"type"), keys=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
     var rel={};list.forEach(function(e){e.ia.concat(e.ib).forEach(function(i){if(i!==id)rel[i]=(rel[i]||0)+1})});
     var rk=Object.keys(rel).filter(function(i){return LAW[i]}).sort(function(a,b){return rel[b]-rel[a]||LAW[a].t.localeCompare(LAW[b].t)});
@@ -262,7 +276,7 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
       ledger([{l:"All entries",v:"",n:list.length,k:"ltype"}].concat(keys.map(function(k){return {l:k,v:k,n:tc[k],k:"ltype"}})),list.length)+'</div></section>'+
       (rk.length?'<section class="row sec" aria-labelledby="h2a"><div class="lab"><h2 class="cap" id="h2a">Set against</h2><p class="side">The other laws that appear in these entries. Each opens its own page.</p></div><div class="main rel">'+
         rk.map(function(i){return '<a href="'+href(i)+'"'+(/[\u0980-\u09FF]/.test(LAW[i].t)?' lang="bn"':"")+'><span>'+esc(LAW[i].t)+'</span><span>'+rel[i]+'</span></a>'}).join("")+'</div></section>':"")+
-      '<section aria-labelledby="h3a"><h2 class="cap" id="h3a" style="margin:0 0 12px">Entries</h2><div id="lentries"></div></section>';
+      '<section aria-labelledby="h3a"><h2 class="cap" id="h3a" style="margin:0 0 12px">Entries</h2><div id="lentries"></div></section>'+sepHtml;
     lawEntries(list)
   }
   function lawEntries(list){
@@ -326,6 +340,32 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
       (left>0?'<div class="more"><button type="button" id="rmore">Show '+Math.min(RS.STEP,left)+' more</button><span>Showing '+fmt(shown.length)+' of '+fmt(view.length)+'</span></div>':"");
     $("count").textContent=fmt(view.length)+" of "+fmt(ENT.length)+" entries"
   }
+  /* ---------- separate bodies: differences not counted as inconsistencies ---------- */
+  var SS={fam:null,term:"",limit:20}, sview=[];
+  function sepPage(fam){
+    SS.fam=fam||null;
+    var fc=tally(SEP,"fam"),keys=Object.keys(fc).sort(function(a,b){return fc[b]-fc[a]});
+    app.innerHTML='<section class="row sec" style="padding-bottom:0;border-top:0" aria-labelledby="hs"><div class="lab"><h2 class="cap" id="hs">Separate bodies</h2><p class="side">Not counted as inconsistencies.</p></div><div class="main">'+
+      '<p class="issue" style="margin:0 0 32px">Each entry here compares two separate laws written for separate places or bodies: two cities&rsquo; police acts or development authorities, two universities, two state banks or two ports. Each city or institution may lawfully have its own rules, so these differences are not counted among the register&rsquo;s '+fmt(ENT.length)+' inconsistencies. They are kept because a lawyer may still judge a gap unfair in itself, for example the same street offence fined very differently in two cities.</p>'+
+      '<div role="group" aria-label="Filter by group">'+ledger([{l:"All groups",v:"",n:SEP.length,k:"sfam"}].concat(keys.map(function(k){return {l:k,v:k,n:fc[k],k:"sfam"}})),SEP.length)+'</div>'+
+      '<div class="search"><label class="cap" for="sq">Search, in English or Bangla</label><input id="sq" type="search" autocomplete="off" placeholder="A law, a section or a phrase" value="'+esc(SS.term)+'"></div></div></section>'+
+      '<div class="bar2"><b id="scount" aria-live="polite"></b></div><div id="slist"></div>';
+    $("sq").addEventListener("input",function(e){SS.term=e.target.value.trim().toLowerCase();sapply()});
+    sapply()
+  }
+  function smatch(e){
+    if(SS.fam&&e.fam!==SS.fam)return false;
+    if(SS.term){var h=e._h||(e._h=(e.id+" "+e.fam+" "+e.la+" "+e.lb+" "+e.sa+" "+e.sb+" "+e.issue+" "+e.ta+" "+e.tb).toLowerCase()),w=SS.term.split(/\s+/);for(var i=0;i<w.length;i++)if(h.indexOf(w[i])<0)return false}
+    return true
+  }
+  function sapply(){sview=SEP.filter(smatch);SS.limit=20;
+    [].forEach.call(document.querySelectorAll('[data-k="sfam"]'),function(b){var on=(SS.fam||"")===b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});srender()}
+  function srender(){
+    var shown=sview.slice(0,SS.limit),left=sview.length-shown.length;
+    $("slist").innerHTML=entriesTable(shown,true)+(sview.length?"":'<p class="empty">Nothing matches.</p>')+
+      (left>0?'<div class="more"><button type="button" id="smore">Show '+Math.min(40,left)+' more</button><span>Showing '+fmt(shown.length)+' of '+fmt(sview.length)+'</span></div>':"");
+    $("scount").textContent=fmt(sview.length)+" of "+fmt(SEP.length)+" differences"+(SS.fam?" · "+SS.fam:"")
+  }
   function notFound(){app.innerHTML='<a class="crumb" href="#/laws">← All laws</a><p class="empty" style="margin-top:32px">That page does not exist.</p>';document.title="Not found · Register of inconsistencies"}
 
   /* ---------- router ---------- */
@@ -335,6 +375,7 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
     else if(name==="law"){lawPage(p[1]);var l=LAW[p[1]];if(l)title=l.t+" · Register of inconsistencies"}
     else if(name==="entries"){entriesPage();title="All entries · Register of inconsistencies";nav="entries"}
     else if(name==="laws"){home("laws");nav="laws"}
+    else if(name==="separate"){sepPage(p[1]?decodeURIComponent(p[1]):"");title="Separate bodies · Register of inconsistencies";nav="separate"}
     else home();
     document.title=title;
     [].forEach.call(document.querySelectorAll("[data-nav]"),function(a){if(a.dataset.nav===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -349,6 +390,8 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
     if(b=t.closest(".tog")){var tr=b.closest("tr"),id=tr.dataset.id,o=!open[id];open[id]=o;b.setAttribute("aria-expanded",o);b.textContent=o?"Hide the provisions":"Show the provisions";tr.querySelector(".prov").hidden=!o;return}
     if(b=t.closest("[data-hk]")){HS[b.dataset.hk]=b.dataset.v;HS.limit=50;[].forEach.call(b.parentNode.children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});lawList();return}
     if(b=t.closest('[data-k="ltype"]')){LS.type=b.dataset.v||null;lawEntries(LS.list);return}
+    if(b=t.closest('[data-k="sfam"]')){SS.fam=(SS.fam===b.dataset.v||!b.dataset.v)?null:b.dataset.v;sapply();return}
+    if(t.closest("#smore")){SS.limit+=40;srender();return}
     if(b=t.closest("[data-k]")){var k=b.dataset.k,v=b.dataset.v;RS[k]=(RS[k]===v||!v)?null:v;rapply();return}
     if(t.closest("#reset")){RS.type=RS.conf=RS.status=RS.basis=null;RS.term="";$("q").value="";rapply();return}
     if(t.closest("#rmore")){RS.limit+=RS.STEP;rrender();return}
@@ -356,8 +399,10 @@ footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:
   });
   window.addEventListener("hashchange",route);
 
-  Promise.all([fetch("entries.json").then(function(r){if(!r.ok)throw 0;return r.json()}),fetch("laws.json").then(function(r){if(!r.ok)throw 0;return r.json()})]).then(function(a){
-    ENT=a[0];LAWS=a[1];
+  Promise.all([fetch("entries.json").then(function(r){if(!r.ok)throw 0;return r.json()}),fetch("laws.json").then(function(r){if(!r.ok)throw 0;return r.json()}),fetch("separate.json").then(function(r){if(!r.ok)throw 0;return r.json()})]).then(function(a){
+    ENT=a[0];LAWS=a[1];SEP=a[2];
+    SEP.forEach(function(e){e.ia.concat(e.ib).filter(function(x,i,s){return s.indexOf(x)===i}).forEach(function(i){(BYSEP[i]=BYSEP[i]||[]).push(e)})});
+    SEP.sort(function(a,b){return a.fam.localeCompare(b.fam)||byRank(a,b)});
     LAWS.forEach(function(l){LAW[l.i]=l});
     ENT.forEach(function(e){e.ia.concat(e.ib).filter(function(x,i,s){return s.indexOf(x)===i}).forEach(function(i){(BYLAW[i]=BYLAW[i]||[]).push(e)})});
     ENT.sort(byRank);
