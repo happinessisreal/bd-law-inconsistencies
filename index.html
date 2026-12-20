@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Register of inconsistencies in the laws of Bangladesh</title>
-<meta name="description" content="A searchable register of inconsistencies found across the laws of Bangladesh and its Constitution: conflicting definitions, contradictory rules, dead references, broken section references, Bangla and English mismatches and constitutional conflicts. A draft for lawyer review, not legal advice.">
+<meta name="description" content="Inconsistencies found across the laws of Bangladesh and its Constitution, law by law: conflicting definitions, contradictory rules, dead references, broken section references, Bangla and English mismatches and constitutional conflicts. A draft for lawyer review, not legal advice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
@@ -16,17 +16,24 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Inter,"Noto Sans Bengali",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-appearance:none;appearance:none}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-h1,h2,p{margin:0}
+a{color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,main:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+main{outline:0}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
 .page{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 80px}
 .cap{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px 0 14px;border-bottom:2px solid var(--ink)}
-.top span:last-child{font-weight:500;color:var(--mute)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:18px 0 6px;border-bottom:2px solid var(--ink)}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:2px solid transparent}
+.top a:hover{border-bottom-color:var(--ink)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.top a[aria-current]{border-bottom-color:var(--red)}
+.top .stat{font-weight:500;color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:24px}
 .lab{flex:1 1 200px;max-width:var(--label)}
+.lab .side,.side{margin-top:16px;font-size:14px;line-height:1.55;font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0}
 .main{flex:999 1 520px;min-width:0}
 .hero{padding:48px 0 64px}
-.hero p.side{margin-top:16px;font-size:14px;line-height:1.55;color:var(--mute)}
 .big{margin-left:-.04em;font-size:clamp(96px,17vw,232px);line-height:.82;font-weight:700;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
 .hero h1{margin-top:40px;max-width:20ch;font-size:clamp(24px,3vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .sec{border-top:2px solid var(--ink);padding:16px 0 64px}
@@ -37,15 +44,28 @@ h1,h2,p{margin:0}
 .sq{display:inline-block;flex:0 0 auto;width:12px;height:12px;border:2px solid var(--ink);background:#fff}
 .sq.clear{background:var(--ink)}
 .sq.likely{background:linear-gradient(90deg,var(--ink) 50%,#fff 50%)}
-.reg{border-top:2px solid var(--ink);padding-top:16px}
-.tl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;width:100%;min-height:56px;padding:10px 0;border-top:1px solid var(--rule)}
+/* ledger rows: a label, a proportional bar and a count */
+.tl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;width:100%;min-height:56px;padding:10px 0;border-top:1px solid var(--rule);text-decoration:none}
 .tl .nm{flex:1 1 200px;font-weight:500}
+.tl .nm small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .tl .bar{flex:3 1 160px;display:block;height:6px;background:#ededed}
 .tl .bar i{display:block;height:6px;background:var(--ink)}
 .tl .n{flex:0 0 72px;text-align:right;font-size:24px;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tl.on .nm{font-weight:700}
-.tl.on .bar i{background:var(--red)}
-.search{padding:40px 0 24px;border-top:2px solid var(--ink)}
+.tl.on .nm,a.tl:hover .nm{font-weight:700}
+.tl.on .bar i,a.tl:hover .bar i{background:var(--red)}
+/* the Constitution block on the home page */
+.ctitle{font-size:clamp(28px,3.4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.025em;max-width:22ch}
+.ctitle a{text-decoration:none}
+.ctitle a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.bn{margin-top:8px;font-size:20px;line-height:1.4;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px;margin:32px 0 24px}
+.facts .num{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts span.t{font-size:15px;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:0 28px}
+.ln{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.ln.red{color:var(--red)}
+/* controls */
+.search{padding:32px 0 20px;border-top:2px solid var(--ink)}
 .search label{display:block;margin-bottom:8px}
 .search input{display:block;width:100%;margin:0;padding:6px 0 14px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:inherit;font-size:clamp(18px,2.6vw,28px);line-height:1.25;font-weight:500;letter-spacing:-.01em;-webkit-appearance:none;appearance:none}
 .search input::placeholder{color:#6b6b6b;opacity:1}
@@ -56,10 +76,9 @@ h1,h2,p{margin:0}
 .opt{display:inline-flex;align-items:center;gap:6px;min-height:48px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;color:#3d3d3d}
 .opt small{font-size:12px;font-weight:400;color:var(--mute)}
 .opt.on{border-bottom-color:var(--red);font-weight:700;color:var(--ink)}
-.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-top:56px;padding:12px 0;border-top:2px solid var(--ink)}
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-top:40px;padding:12px 0;border-top:2px solid var(--ink)}
 .bar2 b{font-size:14px}
 .link{min-height:44px;font-size:14px;font-weight:700;color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.note{margin-bottom:16px;font-size:14px;color:var(--mute)}
 .scroll{overflow-x:auto}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}
 th,td{vertical-align:top;text-align:left}
@@ -67,6 +86,21 @@ thead th{padding:12px 24px 12px 0;border-top:1px solid var(--ink);border-bottom:
 tbody th,tbody td{padding:24px 24px 32px 0;border-bottom:1px solid var(--rule)}
 tbody th{font-weight:400}
 tbody td:last-child{padding-right:0;font-size:14px;line-height:1.4}
+tbody tr.grp th{padding:40px 0 12px;border-bottom:2px solid var(--ink)}
+tbody tr.grp th b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+tbody tr.grp th span{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--mute)}
+tbody tr.grp2 th{padding:28px 0 8px;border-bottom:1px solid var(--ink);font-size:15px;font-weight:700}
+/* law list */
+.ll{min-width:0}
+.ll thead th{padding-right:12px}
+.ll tbody td,.ll tbody th{padding:14px 12px 14px 0}
+.ll tbody td:last-child{padding-right:0}
+.ll tbody th{font-weight:500;font-size:16px;line-height:1.35}
+.ll tbody th a{text-decoration:none;font-weight:700}
+.ll tbody th a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ll td{font-size:14px;font-variant-numeric:tabular-nums}
+.ll td.c{font-weight:700;font-size:16px}
+.tag{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px solid var(--mute);padding:0 5px;vertical-align:2px}
 .id{font-size:15px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .ty{margin-top:10px;font-size:14px;font-weight:700;line-height:1.3}
 .cf{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:500}
@@ -75,159 +109,260 @@ tbody td:last-child{padding-right:0;font-size:14px;line-height:1.4}
 .laws{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:15px;font-weight:700;line-height:1.4}
 .laws i{font-style:normal;color:var(--mute)}
 .laws em{font-style:normal;font-weight:400;color:var(--mute)}
+.laws a{text-underline-offset:3px;text-decoration-thickness:1px}
+.laws a:hover{text-decoration-thickness:2px}
+.laws .also{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--mute)}
 .issue{margin-top:16px;max-width:64ch;font-size:15px;line-height:1.6}
 .src{margin-top:12px;max-width:64ch;font-size:13px;line-height:1.5;color:var(--mute)}
 .src b{color:var(--ink)}
 .tog{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .prov{display:flex;flex-wrap:wrap;gap:24px;margin-top:16px;padding-top:16px;border-top:1px solid var(--ink)}
-.prov[hidden]{display:none}
 .prov div{flex:1 1 260px;min-width:0}
-.prov h3{margin:0;font-size:12px;font-weight:700;line-height:1.4;color:var(--mute)}
+.prov h3{font-size:12px;font-weight:700;line-height:1.4;color:var(--mute)}
 .prov p{margin:8px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .empty{padding:48px 0;border-bottom:1px solid var(--rule);font-size:24px;font-weight:700;letter-spacing:-.02em}
 .more{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-top:32px}
 .more button{min-height:56px;padding:0 28px;background:var(--ink);color:#fff;font-size:15px;font-weight:700}
 .more span{font-size:14px;color:var(--mute)}
+/* a law's page */
+.crumb{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font-size:14px;font-weight:700;text-decoration:none}
+.crumb:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.lhead{padding:24px 0 48px}
+.lhead h1{font-size:clamp(32px,5vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.035em;max-width:20ch;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:32px}
+.meta div{min-width:120px}
+.meta dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.meta dd{margin:4px 0 0;font-size:16px;font-weight:500}
+.rel a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;min-height:48px;padding:12px 0;border-top:1px solid var(--rule);text-decoration:none;font-weight:500}
+.rel a span:first-child{flex:1 1 240px}
+.rel a span:last-child{flex:0 0 40px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rel a:hover span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 footer{margin-top:80px;padding-top:16px;border-top:2px solid var(--ink)}
 footer p{flex:999 1 520px;min-width:0;max-width:70ch;font-size:14px;line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.opt,.tl .bar i{transition:border-color .12s,background-color .12s}}
 </style>
 </head>
 <body>
 <div class="page">
-
-<header class="top cap"><span>Register of inconsistencies</span><span style="color:var(--ink);font-weight:700">Laws of Bangladesh</span><span>Draft for lawyer review</span></header>
-
-<section class="row hero" aria-labelledby="t">
-  <div class="lab"><h2 class="cap">01 Summary</h2><p class="side">Every inconsistency found across the acts in force on bdlaws.minlaw.gov.bd and the Constitution, each with the provisions quoted from the official text.</p></div>
-  <div class="main"><div class="big" id="big" aria-hidden="true">1,223</div><h1 id="t"><span id="bign" class="sr">1,223 </span>inconsistencies in the laws of Bangladesh and its Constitution</h1></div>
-</section>
-
-<section class="row sec" aria-labelledby="h2">
-  <div class="lab"><h2 class="cap" id="h2">02 How to read</h2></div>
-  <div class="main">
-    <div class="two">
-      <p><b>Read by Claude.</b> These entries were checked in full against the text.</p>
-      <p><b>Machine-screened.</b> These were flagged by a language model and have their quotes checked against the official text, but nobody has read each pair in full yet. Many of them are probably intended differences, so each is rated Needs legal review or Likely.</p>
-    </div>
-    <div class="legend"><span><i class="sq clear"></i>Clear</span><span><i class="sq likely"></i>Likely</span><span><i class="sq"></i>Needs legal review</span></div>
-  </div>
-</section>
-
-<section class="reg" aria-labelledby="h3">
-  <div class="row">
-    <div class="lab"><h2 class="cap" id="h3">03 Register</h2></div>
-    <div class="main">
-      <div id="types" role="group" aria-label="Filter by type"></div>
-      <div class="search">
-        <label class="cap" for="q">Search, in English or Bangla</label>
-        <input id="q" type="search" autocomplete="off" placeholder="A law, a section or a phrase">
-      </div>
-      <div class="fg"><span class="cap">Confidence</span><div class="opts" id="f-conf" role="group" aria-label="Filter by confidence"></div></div>
-      <div class="fg"><span class="cap">Documented</span><div class="opts" id="f-status" role="group" aria-label="Filter by whether documented"></div></div>
-      <div class="fg"><span class="cap">Screened by</span><div class="opts" id="f-basis" role="group" aria-label="Filter by how screened"></div></div>
-    </div>
-  </div>
-  <div class="bar2"><b id="count" aria-live="polite">Loading the register</b><button type="button" class="link" id="reset" hidden>Clear all filters</button></div>
-  <p class="note" id="note" hidden></p>
-  <div class="scroll">
-    <table>
-      <thead><tr>
-        <th scope="col" class="cap" style="width:21%">Entry</th>
-        <th scope="col" class="cap">Inconsistency and provisions</th>
-        <th scope="col" class="cap" style="width:16%">Screened by</th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-  <p class="empty" id="empty" hidden>Nothing matches these filters.</p>
-  <div class="more" id="more" hidden><button type="button" id="moreBtn"></button><span id="shown"></span></div>
-</section>
-
+<header class="top cap">
+  <a href="#/" id="brand">Register of inconsistencies</a>
+  <nav aria-label="Main"><a href="#/constitution" data-nav="constitution">Constitution</a><a href="#/laws" data-nav="laws">Laws</a><a href="#/entries" data-nav="entries">All entries</a></nav>
+  <span class="stat">Draft for lawyer review</span>
+</header>
+<main id="app" tabindex="-1"><p style="padding:48px 0;font-weight:700">Loading the register</p></main>
 <footer class="row">
   <div class="lab"><h2 class="cap">Limits</h2></div>
   <p>This is a research compilation for lawyer review, not legal advice. Every entry quotes the provisions it compares so that a lawyer can check each one against the official text on bdlaws.minlaw.gov.bd.</p>
 </footer>
-
 </div>
-<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
 <script>
 (function(){
-  var ALL=[], view=[], limit=20, STEP=40, sel={type:null,conf:null,status:null,basis:null}, term="", open={};
+  var ENT=[], LAWS=[], LAW={}, BYLAW={}, app=document.getElementById("app");
+  var CONFS=["Clear","Likely","Needs legal review","Minor"], BASES=["Read by Claude","Found by script, read by Claude","Checked by script and model","Machine-screened"];
+  var PARTS=[["I","The Republic"],["II","Fundamental Principles of State Policy"],["III","Fundamental Rights"],["IV","The Executive"],["V","The Legislature"],["VI","The Judiciary"],["VII","Elections"],["VIII","Comptroller and Auditor-General"],["IX","The Services of Bangladesh"],["IXA","Emergency Provisions"],["X","Amendment of the Constitution"],["XI","Miscellaneous"]];
+  var PARTNAME={};PARTS.forEach(function(p){PARTNAME[p[0]]=p[1]});
+  var URL="https://bdlaws.minlaw.gov.bd/act-details-";
   var $=function(i){return document.getElementById(i)};
-  var CONFS=["Clear","Likely","Needs legal review","Minor"];
-  var BASES=["Read by Claude","Found by script, read by Claude","Checked by script and model","Machine-screened"];
   var fmt=function(n){return Number(n).toLocaleString("en-US")};
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function sec(s,law){if(!s||(law&&String(law).indexOf(s)>=0))return "";return /^[0-9]/.test(s)?"s. "+s:s}
   function lg(s){var b=(String(s).match(/[\u0980-\u09FF]/g)||[]).length,l=(String(s).match(/[A-Za-z\u0980-\u09FF]/g)||[]).length;return l&&b/l>.5?' lang="bn"':""}
-  function tally(k){var m={};ALL.forEach(function(e){m[e[k]]=(m[e[k]]||0)+1});return m}
-  function hay(e){return e._h||(e._h=(e.id+" "+e.la+" "+e.lb+" "+e.sa+" "+e.sb+" "+e.issue+" "+e.ta+" "+e.tb+" "+e.source).toLowerCase())}
-  function match(e){
-    if(sel.type&&e.type!==sel.type)return false;
-    if(sel.conf&&e.conf!==sel.conf)return false;
-    if(sel.status&&((sel.status==="Already documented")!==(e.part==="A")))return false;
-    if(sel.basis&&e.basis!==sel.basis)return false;
-    if(term){var h=hay(e),w=term.split(/\s+/);for(var i=0;i<w.length;i++)if(h.indexOf(w[i])<0)return false}
-    return true
-  }
-  function group(id,key,labels,counts){
-    var host=$(id),h="";
-    [{l:"All",v:"",n:ALL.length}].concat(labels.map(function(l){return {l:l,v:l,n:counts[l]||0}})).forEach(function(o){
-      h+='<button type="button" class="opt" data-k="'+key+'" data-v="'+esc(o.v)+'" aria-pressed="false">'+esc(o.l)+' <small>'+fmt(o.n)+'</small></button>'});
-    host.innerHTML=h
-  }
-  function types(){
-    var c=tally("type"),keys=Object.keys(c).sort(function(a,b){return c[b]-c[a]}),h="";
-    [{l:"All entries",v:"",n:ALL.length}].concat(keys.map(function(k){return {l:k,v:k,n:c[k]}})).forEach(function(o){
-      h+='<button type="button" class="tl" data-k="type" data-v="'+esc(o.v)+'" aria-pressed="false"><span class="nm">'+esc(o.l)+'</span><span class="bar" aria-hidden="true"><i style="width:'+Math.max(1,Math.round(o.n/ALL.length*1000)/10)+'%"></i></span><span class="n">'+fmt(o.n)+'</span></button>'});
-    $("types").innerHTML=h
-  }
-  function sync(){
-    [].forEach.call(document.querySelectorAll("[data-k]"),function(b){
-      var on=(sel[b.dataset.k]||"")===b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-    var any=!!(sel.type||sel.conf||sel.status||sel.basis||term);$("reset").hidden=!any
+  function tally(list,k){var m={};list.forEach(function(e){m[e[k]]=(m[e[k]]||0)+1});return m}
+  function href(id){return id==="constitution"?"#/constitution":"#/law/"+id}
+  function short(t){return t.length>58?t.slice(0,56)+"…":t}
+  function official(l){var u=[].concat(l.u);return u.map(function(i,n){return '<a class="ln" href="'+URL+i+'.html" target="_blank" rel="noopener">'+(u.length>1?(n?"বাংলা text":"English text"):"Official text")+' on bdlaws ↗</a>'}).join("")}
+  function ledger(rows,total){return rows.map(function(o){
+    var tag=o.href?"a":"button",at=o.href?' href="'+o.href+'"':' type="button" data-k="'+o.k+'" data-v="'+esc(o.v)+'" aria-pressed="false"';
+    return '<'+tag+' class="tl"'+at+'><span class="nm">'+esc(o.l)+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+'</span><span class="bar" aria-hidden="true"><i style="width:'+Math.max(1,Math.round(o.n/total*1000)/10)+'%"></i></span><span class="n">'+fmt(o.n)+'</span></'+tag+'>'}).join("")}
+
+  /* ---------- one entry, as a table row ---------- */
+  var open={};
+  function lawLine(label,ids,s){
+    var t=esc(label), s2=s?' <em>'+esc(s)+'</em>':"";
+    if(ids.length===1&&LAW[ids[0]])return '<a href="'+href(ids[0])+'">'+t+'</a>'+s2;
+    var also=ids.filter(function(i){return LAW[i]}).map(function(i){return '<a href="'+href(i)+'">'+esc(short(LAW[i].t))+'</a>'}).join(" · ");
+    return t+s2+(also?'<span class="also">Open: '+also+'</span>':"")
   }
   function row(e){
     var cl=e.conf==="Clear"?" clear":e.conf==="Likely"?" likely":"",known=e.part==="A",o=!!open[e.id];
     return '<tr data-id="'+esc(e.id)+'"><th scope="row"><div class="id">'+esc(e.id)+'</div><div class="ty">'+esc(e.type)+'</div>'+
       '<div class="cf"><i class="sq'+cl+'" aria-hidden="true"></i><span>'+esc(e.conf)+'</span></div>'+
       '<div class="dc'+(known?" known":"")+'">'+(known?"Already documented":"Newly identified")+'</div></th>'+
-      '<td><div class="laws"><i>A</i><span>'+esc(e.la)+' <em>'+esc(sec(e.sa,e.la))+'</em></span><i>B</i><span>'+esc(e.lb)+' <em>'+esc(sec(e.sb,e.lb))+'</em></span></div>'+
+      '<td><div class="laws"><i>A</i><span>'+lawLine(e.la,e.ia,sec(e.sa,e.la))+'</span><i>B</i><span>'+lawLine(e.lb,e.ib,sec(e.sb,e.lb))+'</span></div>'+
       '<p class="issue">'+esc(e.issue)+'</p>'+(e.source?'<p class="src"><b>Source</b> '+esc(e.source)+'</p>':'')+
       '<button type="button" class="tog" aria-expanded="'+o+'">'+(o?"Hide the provisions":"Show the provisions")+'</button>'+
       '<div class="prov"'+(o?"":" hidden")+'><div><h3>A · '+esc(e.la)+' '+esc(sec(e.sa,e.la))+'</h3><p'+lg(e.ta)+'>'+esc(e.ta)+'</p></div><div><h3>B · '+esc(e.lb)+' '+esc(sec(e.sb,e.lb))+'</h3><p'+lg(e.tb)+'>'+esc(e.tb)+'</p></div></div></td>'+
       '<td>'+esc(e.basis)+'</td></tr>'
   }
-  function render(){
-    var shown=view.slice(0,limit),left=view.length-shown.length;
-    $("rows").innerHTML=shown.map(row).join("");
-    $("empty").hidden=view.length>0;
-    $("more").hidden=left<=0;$("moreBtn").textContent="Show "+Math.min(STEP,left)+" more";$("shown").textContent="Showing "+fmt(shown.length)+" of "+fmt(view.length);
-    $("count").textContent=fmt(view.length)+" of "+fmt(ALL.length)+" entries"
+  var THEAD='<thead><tr><th scope="col" class="cap" style="width:21%">Entry</th><th scope="col" class="cap">Inconsistency and provisions</th><th scope="col" class="cap" style="width:16%">Screened by</th></tr></thead>';
+  function rank(e){return (e.part==="A"?0:10)+Math.max(0,CONFS.indexOf(e.conf))}
+  function byRank(a,b){return rank(a)-rank(b)||a.type.localeCompare(b.type)||a.id.localeCompare(b.id)}
+  function entriesTable(list){return '<div class="scroll"><table>'+THEAD+'<tbody>'+list.map(row).join("")+'</tbody></table></div>'}
+
+  /* ---------- home ---------- */
+  var HOWTO='<section class="row sec" aria-labelledby="hh"><div class="lab"><h2 class="cap" id="hh">How to read</h2></div><div class="main"><div class="two"><p><b>Read by Claude.</b> These entries were checked in full against the text.</p><p><b>Machine-screened.</b> These were flagged by a language model and have their quotes checked against the official text, but nobody has read each pair in full yet. Many of them are probably intended differences, so each is rated Needs legal review or Likely.</p></div><div class="legend"><span><i class="sq clear"></i>Clear</span><span><i class="sq likely"></i>Likely</span><span><i class="sq"></i>Needs legal review</span></div></div></section>';
+  var HS={scope:"with",sort:"entries",term:"",limit:50};
+  function opts(id,key,list){$(id).innerHTML=list.map(function(o){return '<button type="button" class="opt'+(HS[key]===o[0]?" on":"")+'" data-hk="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(HS[key]===o[0])+'">'+o[1]+(o[2]!=null?' <small>'+fmt(o[2])+'</small>':'')+'</button>'}).join("")}
+  function home(anchor){
+    var c=LAW.constitution, ce=BYLAW.constitution||[], pc=tally(ce,"cp");
+    var prow=PARTS.filter(function(p){return pc[p[0]]}).map(function(p){return {l:"Part "+p[0],sub:p[1],n:pc[p[0]],href:"#/constitution/"+p[0]}});
+    var nl=LAWS.length-1, nw=LAWS.filter(function(l){return l.c&&l.i!=="constitution"}).length;
+    app.innerHTML=
+    '<section class="row hero" aria-labelledby="t"><div class="lab"><h2 class="cap">01 Summary</h2><p class="side">Every inconsistency found across the acts in force on bdlaws.minlaw.gov.bd and the Constitution, each with the provisions quoted from the official text. Start with the Constitution, then go law by law.</p></div>'+
+    '<div class="main"><div class="big" aria-hidden="true">'+fmt(ENT.length)+'</div><h1 id="t"><span class="sr">'+fmt(ENT.length)+' </span>inconsistencies in the laws of Bangladesh and its Constitution</h1></div></section>'+
+    '<section class="row sec" aria-labelledby="hc"><div class="lab"><h2 class="cap" id="hc">02 The Constitution</h2></div><div class="main">'+
+      '<p class="ctitle"><a href="#/constitution">'+esc(c.t)+'</a></p><p class="bn" lang="bn">'+esc(c.t2)+'</p>'+
+      '<div class="facts"><span class="num">'+fmt(ce.length)+'</span><span class="t">entries involve the Constitution</span></div>'+
+      '<div class="links"><a class="ln red" href="#/constitution">Open the Constitution page →</a>'+official(c)+'</div>'+
+      '<div style="margin-top:32px" role="group" aria-label="Constitution by part">'+ledger(prow,Math.max.apply(null,prow.map(function(r){return r.n})))+'</div>'+
+    '</div></section>'+
+    '<section class="row sec" id="laws" aria-labelledby="hl"><div class="lab"><h2 class="cap" id="hl">03 The other laws</h2><p class="side">'+fmt(nw)+' of '+fmt(nl)+' laws are involved in at least one entry. Each links to its official text.</p></div><div class="main">'+
+      '<div class="search" style="padding-top:0;border-top:0"><label class="cap" for="lq">Search the laws</label><input id="lq" type="search" autocomplete="off" placeholder="A title, a year or an act number" value="'+esc(HS.term)+'"></div>'+
+      '<div class="fg"><span class="cap">Show</span><div class="opts" id="ls"></div></div>'+
+      '<div class="fg"><span class="cap">Order by</span><div class="opts" id="lo"></div></div>'+
+    '</div></section>'+
+    '<div id="lawlist"></div>'+HOWTO;
+    opts("ls","scope",[["with","With entries",nw],["all","All laws",nl]]);
+    opts("lo","sort",[["entries","Most entries"],["oldest","Oldest first"],["title","Title"]]);
+    lawList();
+    $("lq").addEventListener("input",function(e){HS.term=e.target.value.trim().toLowerCase();HS.limit=50;lawList()});
+    if(anchor)setTimeout(function(){var el=$(anchor);el&&el.scrollIntoView()},0)
   }
-  function apply(){view=ALL.filter(match);limit=20;sync();render()}
-  document.addEventListener("click",function(ev){
-    var b=ev.target.closest&&ev.target.closest("[data-k]");
-    if(b){var k=b.dataset.k,v=b.dataset.v;sel[k]=(sel[k]===v||!v)?null:v;apply();return}
-    var t=ev.target.closest&&ev.target.closest(".tog");
-    if(t){var tr=t.closest("tr"),id=tr.dataset.id,o=!open[id];open[id]=o;t.setAttribute("aria-expanded",o);t.textContent=o?"Hide the provisions":"Show the provisions";tr.querySelector(".prov").hidden=!o}
-  });
-  $("reset").onclick=function(){sel={type:null,conf:null,status:null,basis:null};term="";$("q").value="";apply()};
-  $("moreBtn").onclick=function(){limit+=STEP;render()};
-  $("q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();apply()});
-  fetch("entries.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    ALL=d;
-    $("big").textContent=$("bign").textContent=fmt(ALL.length);
-    $("bign").textContent=fmt(ALL.length)+" ";
-    types();
-    var c=tally("conf"),b=tally("basis"),doc=ALL.filter(function(e){return e.part==="A"}).length;
+  function lawList(){
+    var base=LAWS.filter(function(l){return l.i!=="constitution"&&(HS.scope==="all"||l.c)});
+    var w=HS.term?HS.term.split(/\s+/):[];
+    var v=base.filter(function(l){if(!w.length)return true;var h=(l.t+" "+l.y+" "+l.n).toLowerCase();for(var i=0;i<w.length;i++)if(h.indexOf(w[i])<0)return false;return true});
+    var cmp={entries:function(a,b){return b.c-a.c||a.t.localeCompare(b.t)},oldest:function(a,b){return (a.yn||9999)-(b.yn||9999)||a.t.localeCompare(b.t)},title:function(a,b){return a.t.localeCompare(b.t)}}[HS.sort];
+    v.sort(cmp);var shown=v.slice(0,HS.limit),left=v.length-shown.length;
+    $("lawlist").innerHTML='<div class="bar2" style="margin-top:0"><b aria-live="polite">'+fmt(v.length)+(v.length===1?' law':' laws')+'</b></div><div class="scroll"><table class="ll"><thead><tr><th scope="col" class="cap">Law</th><th scope="col" class="cap" style="width:64px">Year</th><th scope="col" class="cap" style="width:68px">Entries</th><th scope="col" class="cap" style="width:84px">Official text</th></tr></thead><tbody>'+
+      shown.map(function(l){var name=l.c?'<a href="'+href(l.i)+'">'+esc(l.t)+'</a>':esc(l.t);
+        return '<tr><th scope="row"'+(/[\u0980-\u09FF]/.test(l.t)?' lang="bn"':"")+'>'+name+(l.r?'<span class="tag">Repealed</span>':"")+'</th><td>'+esc(l.y)+'</td><td class="c">'+(l.c?fmt(l.c):'<span style="font-weight:400;color:var(--mute)">None</span>')+'</td><td><a class="ln" style="min-height:32px" href="'+URL+l.u+'.html" target="_blank" rel="noopener">bdlaws ↗</a></td></tr>'}).join("")+
+      '</tbody></table></div>'+(v.length?"":'<p class="empty">No law matches.</p>')+
+      (left>0?'<div class="more"><button type="button" id="lmore">Show '+Math.min(50,left)+' more</button><span>Showing '+fmt(shown.length)+' of '+fmt(v.length)+'</span></div>':"")
+  }
+
+  /* ---------- a law's page, and the Constitution's ---------- */
+  function lawHead(l,n){
+    var bn=/[\u0980-\u09FF]/.test(l.t);
+    return '<a class="crumb" href="#/laws">← All laws</a><section class="lhead"><h1 id="lt" lang="'+(bn?"bn":"en")+'">'+esc(l.t)+'</h1>'+(l.t2?'<p class="bn" lang="bn">'+esc(l.t2)+'</p>':"")+
+      '<dl class="meta">'+(l.n?'<div><dt>Act no.</dt><dd>'+esc(l.n)+'</dd></div>':"")+'<div><dt>Year</dt><dd>'+esc(l.y)+'</dd></div><div><dt>Status on bdlaws</dt><dd>'+(l.r?"Marked repealed":"Not marked repealed")+'</dd></div><div><dt>Entries</dt><dd>'+fmt(n)+'</dd></div></dl>'+
+      '<div class="links" style="margin-top:12px">'+official(l)+'</div></section>'
+  }
+  var LS={type:null,list:[]};
+  function lawPage(id){
+    var l=LAW[id]; if(!l||!l.c)return notFound();
+    var list=(BYLAW[id]||[]).slice().sort(byRank), tc=tally(list,"type"), keys=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
+    var rel={};list.forEach(function(e){e.ia.concat(e.ib).forEach(function(i){if(i!==id)rel[i]=(rel[i]||0)+1})});
+    var rk=Object.keys(rel).filter(function(i){return LAW[i]}).sort(function(a,b){return rel[b]-rel[a]||LAW[a].t.localeCompare(LAW[b].t)});
+    LS.type=null;
+    app.innerHTML=lawHead(l,list.length)+
+      '<section class="row sec" aria-labelledby="h1a"><div class="lab"><h2 class="cap" id="h1a">Kinds of entry</h2></div><div class="main" role="group" aria-label="Filter by type">'+
+      ledger([{l:"All entries",v:"",n:list.length,k:"ltype"}].concat(keys.map(function(k){return {l:k,v:k,n:tc[k],k:"ltype"}})),list.length)+'</div></section>'+
+      (rk.length?'<section class="row sec" aria-labelledby="h2a"><div class="lab"><h2 class="cap" id="h2a">Set against</h2><p class="side">The other laws that appear in these entries. Each opens its own page.</p></div><div class="main rel">'+
+        rk.map(function(i){return '<a href="'+href(i)+'"'+(/[\u0980-\u09FF]/.test(LAW[i].t)?' lang="bn"':"")+'><span>'+esc(LAW[i].t)+'</span><span>'+rel[i]+'</span></a>'}).join("")+'</div></section>':"")+
+      '<section aria-labelledby="h3a"><h2 class="cap" id="h3a" style="margin:0 0 12px">Entries</h2><div id="lentries"></div></section>';
+    lawEntries(list)
+  }
+  function lawEntries(list){
+    LS.list=list;
+    var v=LS.type?list.filter(function(e){return e.type===LS.type}):list;
+    $("lentries").innerHTML='<p style="margin:0 0 12px;font-size:14px;font-weight:700" aria-live="polite">'+fmt(v.length)+' of '+fmt(list.length)+' entries'+(LS.type?' · '+esc(LS.type):"")+'</p>'+entriesTable(v);
+    [].forEach.call(document.querySelectorAll('[data-k="ltype"]'),function(b){var on=(LS.type||"")===b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})
+  }
+  function constPage(part){
+    var l=LAW.constitution, list=(BYLAW.constitution||[]).slice(), pc=tally(list,"cp");
+    var PO={};PARTS.forEach(function(p,i){PO[p[0]]=i});
+    list.sort(function(a,b){return (PO[a.cp]==null?99:PO[a.cp])-(PO[b.cp]==null?99:PO[b.cp])||((parseInt(a.ca)||999)-(parseInt(b.ca)||999))||String(a.ca).localeCompare(String(b.ca))||byRank(a,b)});
+    var prow=PARTS.filter(function(p){return pc[p[0]]}).map(function(p){return {l:"Part "+p[0],sub:p[1],n:pc[p[0]],href:"#/constitution/"+p[0]}});
+    var body="",curP=null,curA=null;
+    list.forEach(function(e){
+      if(e.cp!==curP){curP=e.cp;curA=null;body+='<tr class="grp" id="part-'+esc(curP||"other")+'"><th colspan="3" scope="colgroup"><b>'+(curP?'Part '+esc(curP):'Not tied to one part')+'</b><span>'+esc(PARTNAME[curP]||"")+(PARTNAME[curP]?' · ':'')+pc[curP]+' entries</span></th></tr>'}
+      if(e.ca!==curA){curA=e.ca;body+='<tr class="grp2"><th colspan="3" scope="colgroup">'+(curA?'Article '+esc(curA):'Not tied to one article')+'</th></tr>'}
+      body+=row(e)});
+    app.innerHTML=lawHead(l,list.length)+
+      '<section class="row sec" aria-labelledby="h1a"><div class="lab"><h2 class="cap" id="h1a">By part</h2><p class="side">Entries are grouped by the Part and Article of the Constitution they touch.</p></div><div class="main" role="group" aria-label="Jump to a part">'+ledger(prow,Math.max.apply(null,prow.map(function(r){return r.n})))+'</div></section>'+
+      '<section aria-labelledby="h3a"><h2 class="cap" id="h3a" style="margin:0 0 12px">Entries</h2><div class="scroll"><table>'+THEAD+'<tbody>'+body+'</tbody></table></div></section>';
+    if(part)setTimeout(function(){var el=$("part-"+part);el&&el.scrollIntoView()},0)
+  }
+
+  /* ---------- all entries: the flat register ---------- */
+  var RS={type:null,conf:null,status:null,basis:null,term:"",limit:20,STEP:40}, view=[];
+  function rmatch(e){
+    if(RS.type&&e.type!==RS.type)return false;if(RS.conf&&e.conf!==RS.conf)return false;
+    if(RS.status&&((RS.status==="Already documented")!==(e.part==="A")))return false;if(RS.basis&&e.basis!==RS.basis)return false;
+    if(RS.term){var h=e._h||(e._h=(e.id+" "+e.la+" "+e.lb+" "+e.sa+" "+e.sb+" "+e.issue+" "+e.ta+" "+e.tb+" "+e.source).toLowerCase()),w=RS.term.split(/\s+/);for(var i=0;i<w.length;i++)if(h.indexOf(w[i])<0)return false}
+    return true
+  }
+  function group(id,key,labels,counts){
+    $(id).innerHTML=[{l:"All",v:"",n:ENT.length}].concat(labels.map(function(l){return {l:l,v:l,n:counts[l]||0}})).map(function(o){
+      return '<button type="button" class="opt" data-k="'+key+'" data-v="'+esc(o.v)+'" aria-pressed="false">'+esc(o.l)+' <small>'+fmt(o.n)+'</small></button>'}).join("")
+  }
+  function entriesPage(){
+    var tc=tally(ENT,"type"),keys=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]});
+    app.innerHTML='<section class="row sec" style="padding-bottom:0;border-top:0" aria-labelledby="h3"><div class="lab"><h2 class="cap" id="h3">All entries</h2><p class="side">The whole register in one list. To read it law by law, start from the home page.</p></div><div class="main">'+
+      '<div role="group" aria-label="Filter by type">'+ledger([{l:"All entries",v:"",n:ENT.length,k:"type"}].concat(keys.map(function(k){return {l:k,v:k,n:tc[k],k:"type"}})),ENT.length)+'</div>'+
+      '<div class="search"><label class="cap" for="q">Search, in English or Bangla</label><input id="q" type="search" autocomplete="off" placeholder="A law, a section or a phrase" value="'+esc(RS.term)+'"></div>'+
+      '<div class="fg"><span class="cap">Confidence</span><div class="opts" id="f-conf" role="group" aria-label="Filter by confidence"></div></div>'+
+      '<div class="fg"><span class="cap">Documented</span><div class="opts" id="f-status" role="group" aria-label="Filter by whether documented"></div></div>'+
+      '<div class="fg"><span class="cap">Screened by</span><div class="opts" id="f-basis" role="group" aria-label="Filter by how screened"></div></div></div></section>'+
+      '<div class="bar2"><b id="count" aria-live="polite"></b><button type="button" class="link" id="reset" hidden>Clear all filters</button></div><div id="rlist"></div>';
+    var c=tally(ENT,"conf"),b=tally(ENT,"basis"),doc=ENT.filter(function(e){return e.part==="A"}).length;
     group("f-conf","conf",CONFS.filter(function(x){return c[x]}),c);
-    group("f-status","status",["Already documented","Newly identified"],{"Already documented":doc,"Newly identified":ALL.length-doc});
+    group("f-status","status",["Already documented","Newly identified"],{"Already documented":doc,"Newly identified":ENT.length-doc});
     group("f-basis","basis",BASES.filter(function(x){return b[x]}),b);
-    apply()
-  }).catch(function(){$("count").textContent="The register could not be loaded. Reload the page to try again."});
+    $("q").addEventListener("input",function(e){RS.term=e.target.value.trim().toLowerCase();rapply()});
+    rapply()
+  }
+  function rapply(){view=ENT.filter(rmatch);RS.limit=20;rsync();rrender()}
+  function rsync(){
+    [].forEach.call(document.querySelectorAll("[data-k]"),function(b){if(b.dataset.k==="ltype")return;var on=(RS[b.dataset.k]||"")===b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+    $("reset").hidden=!(RS.type||RS.conf||RS.status||RS.basis||RS.term)
+  }
+  function rrender(){
+    var shown=view.slice(0,RS.limit),left=view.length-shown.length;
+    $("rlist").innerHTML=entriesTable(shown)+(view.length?"":'<p class="empty">Nothing matches these filters.</p>')+
+      (left>0?'<div class="more"><button type="button" id="rmore">Show '+Math.min(RS.STEP,left)+' more</button><span>Showing '+fmt(shown.length)+' of '+fmt(view.length)+'</span></div>':"");
+    $("count").textContent=fmt(view.length)+" of "+fmt(ENT.length)+" entries"
+  }
+  function notFound(){app.innerHTML='<a class="crumb" href="#/laws">← All laws</a><p class="empty" style="margin-top:32px">That page does not exist.</p>';document.title="Not found · Register of inconsistencies"}
+
+  /* ---------- router ---------- */
+  function route(){
+    var p=location.hash.replace(/^#\/?/,"").split("/"),name=p[0]||"home",title="Register of inconsistencies in the laws of Bangladesh",nav="";
+    if(name==="constitution"){constPage(p[1]);title="The Constitution · Register of inconsistencies";nav="constitution"}
+    else if(name==="law"){lawPage(p[1]);var l=LAW[p[1]];if(l)title=l.t+" · Register of inconsistencies"}
+    else if(name==="entries"){entriesPage();title="All entries · Register of inconsistencies";nav="entries"}
+    else if(name==="laws"){home("laws");nav="laws"}
+    else home();
+    document.title=title;
+    [].forEach.call(document.querySelectorAll("[data-nav]"),function(a){if(a.dataset.nav===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    if(!(name==="laws"||(name==="constitution"&&p[1])))window.scrollTo(0,0);
+    if(route.n++)app.focus({preventScroll:true})
+  }
+  route.n=0;
+
+  /* ---------- events ---------- */
+  document.addEventListener("click",function(ev){
+    var t=ev.target.closest?ev.target:ev.target.parentNode, b;
+    if(b=t.closest(".tog")){var tr=b.closest("tr"),id=tr.dataset.id,o=!open[id];open[id]=o;b.setAttribute("aria-expanded",o);b.textContent=o?"Hide the provisions":"Show the provisions";tr.querySelector(".prov").hidden=!o;return}
+    if(b=t.closest("[data-hk]")){HS[b.dataset.hk]=b.dataset.v;HS.limit=50;[].forEach.call(b.parentNode.children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});lawList();return}
+    if(b=t.closest('[data-k="ltype"]')){LS.type=b.dataset.v||null;lawEntries(LS.list);return}
+    if(b=t.closest("[data-k]")){var k=b.dataset.k,v=b.dataset.v;RS[k]=(RS[k]===v||!v)?null:v;rapply();return}
+    if(t.closest("#reset")){RS.type=RS.conf=RS.status=RS.basis=null;RS.term="";$("q").value="";rapply();return}
+    if(t.closest("#rmore")){RS.limit+=RS.STEP;rrender();return}
+    if(t.closest("#lmore")){HS.limit+=50;lawList();return}
+  });
+  window.addEventListener("hashchange",route);
+
+  Promise.all([fetch("entries.json").then(function(r){if(!r.ok)throw 0;return r.json()}),fetch("laws.json").then(function(r){if(!r.ok)throw 0;return r.json()})]).then(function(a){
+    ENT=a[0];LAWS=a[1];
+    LAWS.forEach(function(l){LAW[l.i]=l});
+    ENT.forEach(function(e){e.ia.concat(e.ib).filter(function(x,i,s){return s.indexOf(x)===i}).forEach(function(i){(BYLAW[i]=BYLAW[i]||[]).push(e)})});
+    ENT.sort(byRank);
+    route()
+  }).catch(function(){app.innerHTML='<p style="padding:48px 0;font-weight:700">The register could not be loaded. Reload the page to try again.</p>'});
 })();
 </script>
 </body>
