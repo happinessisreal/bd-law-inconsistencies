@@ -8,7 +8,7 @@ A register of 603 inconsistencies found across the acts in force on [bdlaws.minl
 
 The site is plain HTML: no CSS, no JavaScript, only the browser's own styling. There is no search box, so use your browser's find (Ctrl+F).
 
-- **Home**: where to start, the kinds of entry and how to read them.
+- **Home**: where to start and the kinds of entry.
 - **The Constitution**: all entries that touch it, grouped by Part and Article.
 - **Laws**: every law that appears in an entry, most entries first. Each law's page lists its entries, the other laws they are set against (each linked) and a link to the official text. A second page lists every law in the bdlaws index.
 - **Kinds of entry**: one page per kind (dead reference, contradictory rule and so on), each with a contents list.
