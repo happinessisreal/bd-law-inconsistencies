@@ -6,10 +6,13 @@ A register of 603 inconsistencies found across the acts in force on [bdlaws.minl
 
 ## How the site is organised
 
-- **Home**: the Constitution first, with its entries counted by Part, then every other law with a link to its official text.
+The site is plain HTML: no CSS, no JavaScript, only the browser's own styling. There is no search box, so use your browser's find (Ctrl+F).
+
+- **Home**: where to start, the kinds of entry and how to read them.
 - **The Constitution**: all entries that touch it, grouped by Part and Article.
-- **A law's page**: the entries that involve that law, the other laws they are set against (each linked), and a link to the official text.
-- **All entries**: the whole register in one searchable list.
+- **Laws**: every law that appears in an entry, most entries first. Each law's page lists its entries, the other laws they are set against (each linked) and a link to the official text. A second page lists every law in the bdlaws index.
+- **Kinds of entry**: one page per kind (dead reference, contradictory rule and so on), each with a contents list.
+- **Separate bodies**: the differences that are not counted as inconsistencies.
 
 ## About the entries
 
@@ -24,4 +27,10 @@ A register of 603 inconsistencies found across the acts in force on [bdlaws.minl
 
 ## Files
 
-`index.html` is a single static page with no build step. It reads `entries.json` (the entries, each tagged with the ids of the laws it involves), `laws.json` (every law in the bdlaws index with its year, status and entry counts) and `separate.json` (the differences between separate laws for separate places or bodies, which are not counted as inconsistencies).
+The pages (`index.html`, `constitution.html`, `laws.html`, `laws-all.html`, `separate.html`, `kind-*.html` and one `law-<id>.html` per law) are generated from the three data files by a script, so they are not meant to be edited by hand.
+
+- `entries.json`: the entries, each tagged with the ids of the laws it involves.
+- `laws.json`: every law in the bdlaws index with its year, status and entry counts.
+- `separate.json`: the differences between separate laws for separate places or bodies, which are not counted as inconsistencies.
+
+An earlier version of the site, styled in the Swiss manner and driven by JavaScript, is in the git history (commit 07a0436).
