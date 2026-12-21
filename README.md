@@ -2,7 +2,7 @@
 
 A register of 603 inconsistencies found across the acts in force on [bdlaws.minlaw.gov.bd](http://bdlaws.minlaw.gov.bd) and the Constitution of Bangladesh: conflicting definitions, contradictory rules, dead references, broken section references, citation errors, Bangla and English mismatches and constitutional conflicts.
 
-**Status: draft for lawyer review. This is a research compilation, not legal advice.**
+**This is an AI-generated find, not vetted by any lawyer.**
 
 ## How the site is organised
 
